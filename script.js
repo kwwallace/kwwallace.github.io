@@ -42,7 +42,7 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
 }
 
 // ---- Typewriter effect in the hero ----
-// Cycles through phrases in #typed. Edit PHRASES to make it yours.
+// Types each phrase on, holds it, deletes it, then types the next.
 const typedEl = document.getElementById("typed");
 const PHRASES = [
   "parallel software",
@@ -52,40 +52,43 @@ const PHRASES = [
 
 if (typedEl && !reduceMotion && PHRASES.length > 1) {
   let phraseIndex = 0;
-  let charIndex = PHRASES[0].length; // start with the first phrase shown
+  let charIndex = 0;
   let deleting = false;
 
-  const TICK = 55;        // typing/deleting speed
+  const TICK = 55;        // typing speed
+  const DELETE = 30;      // deleting speed
   const HOLD = 1800;      // pause when a phrase is complete
-  const PAUSE = 400;      // pause before deleting
+  const PAUSE = 400;      // pause before the next phrase
+
+  typedEl.textContent = "";
 
   function typeLoop() {
     const phrase = PHRASES[phraseIndex];
 
     if (!deleting) {
-      // (first phrase is already complete, so we wait then delete)
-      charIndex = phrase.length;
-      setTimeout(() => {
+      charIndex++;
+      typedEl.textContent = phrase.slice(0, charIndex);
+      if (charIndex === phrase.length) {
         deleting = true;
-        typeLoop();
-      }, HOLD);
+        setTimeout(typeLoop, HOLD);
+        return;
+      }
+      setTimeout(typeLoop, TICK);
       return;
     }
 
     charIndex--;
     typedEl.textContent = phrase.slice(0, charIndex);
-
     if (charIndex === 0) {
       deleting = false;
       phraseIndex = (phraseIndex + 1) % PHRASES.length;
       setTimeout(typeLoop, PAUSE);
       return;
     }
-    setTimeout(typeLoop, deleting ? 30 : TICK);
+    setTimeout(typeLoop, DELETE);
   }
 
-  // First deletion after the initial phrase has been seen
-  setTimeout(typeLoop, HOLD);
+  setTimeout(typeLoop, 600);
 }
 
 // ---- Footer year ----
