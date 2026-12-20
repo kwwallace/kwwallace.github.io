@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kyle Wallace — Computer Science graduate (Coastal Carolina University) building parallel software, Linux systems, and Python automation. Aiken, SC — open to relocation." />
+  <meta property="og:title" content="Kyle Wallace — Software Developer" />
+  <meta property="og:description" content="CS graduate building parallel software, Linux systems, and automation. Open to software development and IT roles." />
+  <meta property="og:type" content="website" />
+  <title>Kyle Wallace — Software Developer</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===== NAV ===== -->
+  <header class="nav-wrap">
+    <nav class="nav container">
+      <a href="#top" class="logo">KW<span class="accent">.</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact" class="nav-cta">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero container">
+      <p class="hero-kicker reveal">Hi, my name is</p>
+      <h1 class="reveal">Kyle Wallace<span class="accent">.</span></h1>
+      <h2 class="hero-subtitle reveal">I build <span class="accent" id="typed">parallel software</span></h2>
+      <p class="hero-blurb reveal">
+        Computer Science graduate who likes going deep — from parallel C
+        solvers to Raspberry Pi dashboards to Linux home servers. Open to
+        software development and IT roles.
+      </p>
+      <div class="hero-actions reveal">
+        <a href="#projects" class="btn btn-primary">View my work</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section container">
+      <h2 class="section-title reveal"><span class="section-num">01.</span> About</h2>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p>
+            I graduated from Coastal Carolina University in December 2025 with
+            a B.S. in Computer Science, where I went deep on the fundamentals —
+            data structures, algorithms, and computer systems. Parallel
+            programming turned out to be my favorite kind of problem: I built
+            serial and parallel solvers for a 2D heat-transfer model, benchmarked
+            Pthreads, OpenMP, and MPI against each other, and wrote up the
+            results as a formal technical paper.
+          </p>
+          <p>
+            Away from coursework I'm the person who builds and fixes everyone's
+            PCs, runs a multi-user Jellyfin media server, and keeps a Raspberry
+            Pi AirPlay dashboard alive as a systemd service. I also lead a team
+            of 10+ lifeguards at the Y — turns out staying calm under pressure
+            scales surprisingly well into incident response. I'm looking for my
+            next role in software development or IT; based in Aiken, SC and open
+            to relocation.
+          </p>
+        </div>
+        <div class="about-card">
+          <div class="about-card-inner">
+            <img src="assets/portrait.svg" alt="Portrait of Kyle Wallace" class="portrait" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section id="projects" class="section container">
+      <h2 class="section-title reveal"><span class="section-num">02.</span> Projects</h2>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-folder">&#128193;</span>
+            <div class="project-links"></div>
+          </div>
+          <h3 class="project-title">Parallel Heat Transfer Simulation</h3>
+          <p class="project-desc">
+            Serial and parallel 2D heat-transfer solvers using a nine-point
+            stencil, benchmarked across matrix sizes, thread counts, and
+            parallelization models. The comparison of Pthreads, OpenMP, MPI, and
+            hybrid approaches became a formal technical research paper.
+          </p>
+          <ul class="project-tags">
+            <li>C</li><li>Pthreads</li><li>OpenMP</li><li>MPI</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-folder">&#128193;</span>
+            <div class="project-links">
+              <a href="https://github.com/kwwallace/music-dashboard" aria-label="GitHub repo" title="GitHub repo">&#128279;</a>
+            </div>
+          </div>
+          <h3 class="project-title">AirPlay Music Dashboard</h3>
+          <p class="project-desc">
+            A Raspberry Pi AirPlay visualizer with synchronized lyrics and album
+            artwork, running as a systemd service on the home network. End-to-end
+            build: Python backend, web frontend, and Linux service management.
+          </p>
+          <ul class="project-tags">
+            <li>Raspberry Pi</li><li>Python</li><li>Linux</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-folder">&#128193;</span>
+            <div class="project-links"></div>
+          </div>
+          <h3 class="project-title">PC Diagnostics &amp; Driver Recovery</h3>
+          <p class="project-desc">
+            Built and upgraded desktop PCs for family and friends, and diagnosed
+            tricky issues like XMP-related memory instability. A Python recovery
+            script automates NVIDIA driver cleanup and reinstallation, fixing a
+            recurring failure where a second GPU wasn't detected.
+          </p>
+          <ul class="project-tags">
+            <li>Python</li><li>Hardware</li><li>Windows</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <span class="project-folder">&#128193;</span>
+            <div class="project-links"></div>
+          </div>
+          <h3 class="project-title">Home Media &amp; Remote-Access Server</h3>
+          <p class="project-desc">
+            A multi-user Jellyfin media server with hardware acceleration and
+            storage troubleshooting, plus an older laptop repurposed into a Linux
+            node with Tailscale for secure family remote access. Whole-home Wi-Fi,
+            maintained by me.
+          </p>
+          <ul class="project-tags">
+            <li>Linux</li><li>Tailscale</li><li>Jellyfin</li><li>Networking</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section id="skills" class="section container">
+      <h2 class="section-title reveal"><span class="section-num">03.</span> Skills</h2>
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <h3>Languages</h3>
+          <ul><li>Python</li><li>Java</li><li>C / C++</li><li>Bash</li><li>HTML &amp; CSS</li><li>MIPS Assembly</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Systems &amp; Tools</h3>
+          <ul><li>Linux</li><li>Git &amp; GitHub</li><li>VS Code</li><li>Raspberry Pi</li><li>Tailscale</li><li>Jellyfin</li></ul>
+        </div>
+        <div class="skill-group">
+          <h3>Computing</h3>
+          <ul><li>Data Structures &amp; Algorithms</li><li>Parallel Programming</li><li>Computer Systems</li><li>Hardware Diagnostics</li><li>Home Networking</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <section id="contact" class="section container contact-section">
+      <h2 class="section-title reveal"><span class="section-num">04.</span> Contact</h2>
+      <p class="contact-blurb reveal">
+        My inbox is always open — whether it's a project, a job, or just to say hi.
+      </p>
+      <a href="mailto:kyle1262@icloud.com" class="btn btn-primary btn-big reveal">Say hello</a>
+      <div class="socials reveal">
+        <a href="https://github.com/kwwallace" aria-label="GitHub">GitHub</a>
+        <a href="https://www.linkedin.com/in/kylewwallace" aria-label="LinkedIn">LinkedIn</a>
+        <a href="mailto:kyle1262@icloud.com" aria-label="Email">Email</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Designed &amp; built by Kyle Wallace · <span id="year"></span></p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
