@@ -156,8 +156,6 @@ body {
 
 .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-.btn-big { font-size: 1.1rem; padding: 1rem 2.25rem; }
-
 /* ===== SECTIONS ===== */
 .section { padding: 4.5rem 1.5rem; }
 
@@ -322,21 +320,51 @@ body {
   margin: 0 auto 2rem;
 }
 
-.socials {
+.contact-grid {
   margin-top: 2.5rem;
-  display: flex;
-  justify-content: center;
-  gap: 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-.socials a {
-  color: var(--text-dim);
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem 1rem;
   text-decoration: none;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.contact-box:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.contact-emoji { font-size: 1.4rem; }
+
+.contact-label {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--accent);
+}
+
+.contact-value {
+  color: var(--text-dim);
   font-size: 0.95rem;
   transition: color 0.2s;
 }
 
-.socials a:hover { color: var(--accent); }
+.contact-box:hover .contact-value { color: var(--text); }
 
 /* ===== FOOTER ===== */
 .footer {
